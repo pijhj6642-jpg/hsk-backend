@@ -57,6 +57,6 @@ function handler(prompt) {
 
 app.post("/api/analyze", handler(ANALYZE));
 app.post("/api/exercises", handler(EXERCISES));
-app.get("/", (_req, res) => res.send("HSK API is running"));
+app.get("/", (_req, res) => res.json({ status: "ok", message: "HSK API is running" }));
 
 app.listen(process.env.PORT || 3000, () => console.log("Server running"));
